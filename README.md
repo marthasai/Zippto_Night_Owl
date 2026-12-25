@@ -2,7 +2,7 @@
 
 **Martha Sai Kiran** · Overnight delivery in Bengaluru, Mumbai, Gurugram and Hyderabad · 28 September – 22 November 2026
 
-[Open the report and CFO memo](https://zippto-night-owl-msk.comelyfloat64.chatgpt.site/Zippto_Report.pdf) · [Review the 12 answers](answer_table.csv) · [See the SQL](sql/02_answers.sql)
+[Open the report and CFO memo](https://zippto-night-owl-msk.comelyfloat64.chatgpt.site/Zippto_Report.pdf) · [Review the 12 answers](answer_table.csv) · [See the SQL](02_answers.sql)
 
 ## Explore the dashboard
 
