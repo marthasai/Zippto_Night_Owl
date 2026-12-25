@@ -1,0 +1,21 @@
+question,metric,answer,query
+1,Clean delivered orders over 16 weeks,orders = 316981,SELECT count(*) AS orders FROM delivered;
+2,Net GMV since launch by city (INR),"rank = 1, city = Bengaluru, net_gmv = 32,123,771.74 / rank = 2, city = Mumbai, net_gmv = 29,164,027.49 / rank = 3, city = Gurugram, net_gmv = 17,017,372.66 / rank = 4, city = Hyderabad, net_gmv = 16,815,852.52","SELECT rank() OVER (ORDER BY sum(net_gmv) DESC) AS rank,
+ city, sum(net_gmv) AS net_gmv FROM launch GROUP BY city ORDER BY rank;"
+3,Night share of delivered orders (%),night_pct = 16.8904,"SELECT round(100.0*countif(band='Night')/count(*),4) AS night_pct FROM launch;"
+4,Gross AOV (INR),"band = Night, aov = 475.08 / band = Day, aov = 575.30","SELECT band, round(avg(gmv),2) AS aov FROM launch GROUP BY band ORDER BY band DESC;"
+5,Delivered within promise (%),"band = Night, on_time_pct = 80.3122 / band = Day, on_time_pct = 66.584","SELECT band, round(100*avg(on_time),4) AS on_time_pct
+FROM launch GROUP BY band ORDER BY band DESC;"
+6,Contribution per delivered order (INR),"band = Night, cm_per_order = -21.52 / band = Day, cm_per_order = 97.17","SELECT band, round(sum(cm)/sum(orders),2) AS cm_per_order
+FROM ledger GROUP BY band ORDER BY band DESC;"
+7,Lowest night contribution per order (INR),"city = Hyderabad, cm_per_order = -52.14","SELECT city, round(sum(cm)/sum(orders),2) AS cm_per_order
+FROM ledger WHERE band='Night' GROUP BY city ORDER BY sum(cm)/sum(orders) LIMIT 1;"
+8,Night buyers placing at least two night orders (%),repeat_pct = 85.7159,"SELECT round(100.0*countif(n>=2)/count(*),4) AS repeat_pct FROM users WHERE n>0;"
+9,Refunded GMV as a share of gross GMV (%),"band = Night, refund_pct = 2.7188 / band = Day, refund_pct = 1.8104","SELECT band, round(100*sum(refunded)/sum(gmv),4) AS refund_pct
+FROM launch GROUP BY band ORDER BY band DESC;"
+10,Extra rows before test or status exclusions,duplicate_rows = 3702,SELECT count(*)-count(DISTINCT order_id) AS duplicate_rows FROM raw_orders;
+11,"Raw UTC timestamps, including duplicate rows",utc_rows = 102224,"SELECT countif(ends_with(created_at,'Z')) AS utc_rows FROM raw_orders;"
+12,Night orders per assigned user and relative lift (%),"free_delivery = 0.746706, control = 0.650129, lift_pct = 14.855","WITH rates AS (SELECT avg(n) FILTER (arm='free_delivery') AS f,
+ avg(n) FILTER (arm='control') AS c FROM users)
+SELECT round(f,6) AS free_delivery, round(c,6) AS control,
+ round(100*(f/c-1),4) AS lift_pct FROM rates;"
